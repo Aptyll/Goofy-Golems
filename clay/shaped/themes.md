@@ -90,6 +90,16 @@
   (reach, grip, tone, lean, drive) that every ability, including our defaults, is built from.
   See [fights that emerge](fights-that-emerge.md#the-minimal-actuator-api-proposal).
 
+## A living world
+- Shared with live players eventually, like Roblox or WoW; single player with AI golems first. (08)
+- AI golems feel alive: personality, small reactions to each other, emoji and thought bubbles. (08)
+- Ranked fights are live and in the open world. Nobody dies: a loser is knocked, stunned at 1 HP
+  for a few seconds, then regenerates to full. (08)
+- Stylized overhead health bars, League and StarCraft II style. (08)
+- Working rule (synthesis): every golem is a player slot. AI golems use the same body, intent and
+  physics as players, so going multiplayer swaps controllers, not systems.
+- Explored in depth in [a living world](a-living-world.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -117,6 +127,8 @@ Things the notes leave open or that pull against each other. To work through wit
    **Answered (08):** shared with live players eventually, like Roblox or WoW. Start single
    player with AI golems that feel alive and react to each other. Ranked fights are live and
    open world; nobody dies, a loser is knocked (stunned at 1 HP, then regens to full).
+   Consent, fair rings, knock timing and rating integrity are worked through in
+   [a living world](a-living-world.md#part-4-live-ranked-fights-in-the-open-world).
 2. ~~**"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
    fight driven by the brain script, or a procedurally generated opponent? (02)~~
    **Answered by Noah (06):** none of these exactly. Procedural means emergent: the fight comes
@@ -128,6 +140,9 @@ Things the notes leave open or that pull against each other. To work through wit
    Partial lead: deterministic physics would let brains run in the browser and be re-run on a
    server for ranked. See [fights that emerge](fights-that-emerge.md#replays-links-and-fairness).
    Note 09 raises the stakes: abilities are player code too, so they run wherever brains run.
+   Further lead (08 synthesis): since players watch rather than control fights, a ranked fight
+   can run fully on an authoritative server with brains locked at the start, with no client
+   prediction needed. See [a living world](a-living-world.md#part-2-build-single-player-as-if-it-were-multiplayer).
 4. **Presets vs scripting.** How does a no-code player and a script author compete on the
    same Elo ladder? Note 03 says they meet in ranked; open brains could make presets
    forkable starter brains. Is one ladder fair enough? (01, 03)
@@ -137,6 +152,8 @@ Things the notes leave open or that pull against each other. To work through wit
    queue, the streamer picks? (02)
 6. **First fight opponent.** Who does a brand new golem fight right after creation: a bot,
    a recorded real player golem, or a live player? (02)
+   Partial lead (08 synthesis): an AI golem with a scrappy personality starts a casual scuffle,
+   which fits "the first fight comes to you". AI fights never affect rating.
 7. **"v1" and IronJam.** Note 03 mentions practice fights "from v1" and an IronJam event.
    Is there an earlier version or jam doc worth capturing as a raw note? (03)
 8. **Training Ground scope.** It is the heart of the site and a big build. What is the
