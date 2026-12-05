@@ -170,6 +170,8 @@
 - New players first: week one has no code and no AI for players. Training is picking abstract
   goals and options, and the golem learns on the player's computer; advanced behaviors and docs
   for power users come later. (25)
+- Visuals and the new player experience (the world as the landing page) are super important:
+  first impressions. (26) The milestone plan makes the first 60 seconds and visual polish must haves.
 - Synthesis: scoped plan in [first milestone: the Saturday demo](first-milestone-saturday.md);
   everything cut is parked in [future expansions](future-expansions.md). Raw notes:
   [19](../raw/2026-12-05-19-first-milestone-saturday.md), [20](../raw/2026-12-05-20-bring-your-own-ai.md).
