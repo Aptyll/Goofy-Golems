@@ -182,10 +182,10 @@ around each other, and the core sim lane's PRs merge first when they collide.
    vanilla JS. Lower risk, still procedural, swappable later. Option B: a full active ragdoll
    with a physics engine (Rapier) from day one. Truest to "realistic physics simulation", but it
    could eat the whole week.
-2. **Which goals ship on Saturday (by Tuesday, before the trainer starts).** Recommended three:
+2. **Decided (Noah, 2026-12-05): three goals ship.** ~~Which goals ship on Saturday (by Tuesday, before the trainer starts).~~ Picked:
    **Hit harder**, **Stay on your feet**, **Push them out** (the last fits ring outs). Fewer goals
-   means each one can be tuned until it feels good. Alternatives: add **Dodge and counter**, or let
-   players blend two goals.
+   means each one can be tuned until it feels good. Dodge and counter, and blending two goals, are
+   parked in [future expansions](future-expansions.md).
 3. **Art direction deadline (by Wednesday morning).** Pick one direction from the sketches by then,
    or ship the demo in gray clay with matte paint. Recommended: set the deadline now and accept
    gray clay as the fallback, since gray clay is already the brand's base look (16).
