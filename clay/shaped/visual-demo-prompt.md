@@ -42,7 +42,7 @@ Noah is in the concept art stage. He is running this same prompt in about five t
 <the_game>
 Goofy Golems is a viral web game for Twitch streamers and their chat. Loop: style your golem, train it, fight other golems. Golems fight on their own with an AI written brain, so players mostly watch. Clips come from funny physics: golems tumbling and flying across the arena. Viewers often watch on a phone at stream resolution, so golems must read instantly. The world will be shared with live players later; for now it is filled with AI golems that feel alive. The camera is a tabletop view: a high diagonal angle looking down on the world like a board game, free to orbit and zoom, with a polished default. There is no landing page: the link drops you into the world, and portals you stand on replace pages. The style is blocky, but it must be our own.
 
-For background, skim these in the repo: clay/shaped/visual-style-lessons.md (the research behind this prompt), clay/shaped/themes.md, clay/shaped/the-world-is-the-landing-page.md. This prompt wins where they differ.
+For background, skim these in the repo: clay/shaped/visual-style-lessons.md (the research behind this prompt), clay/shaped/themes.md, clay/shaped/the-world-is-the-landing-page.md, clay/shaped/fights-that-emerge.md (procedural golem motion). This prompt wins where they differ.
 </the_game>
 
 <fixed_brief>
