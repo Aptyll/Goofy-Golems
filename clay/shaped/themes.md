@@ -20,6 +20,7 @@
 > [17 presets improve through play](../raw/2026-12-05-17-presets-improve-through-play.md),
 > [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md),
 > [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md),
+> [24 client side training, bring your own key](../raw/2026-12-05-24-client-side-training-byo-key.md),
 > [22 sound and identity](../raw/2026-12-05-22-sound-and-identity.md).
 
 ## Product framing
@@ -173,6 +174,11 @@
 - Design against local cheats; ranked needs server side authority. (21)
 - Strict moderation: no profanity in chat or names. (21)
 - Not designing for mobile now: desktop browsers only. (21)
+- Simulation and training run on the player's computer and save in localStorage; store nothing
+  on a server. No free AI quota: bring your own key for advanced AI, on a good default. (24)
+- Synthesis: golems, brains, training and replays stay local with export and import; keys are
+  called from the browser, never proxied. Ranked deferred; when it comes, store only the ladder
+  (one small row per player). See [tech architecture](tech-architecture.md#12-local-first-nothing-stored-on-a-server-24).
 - Synthesis: one `shared/` sim in plain JS runs in a browser worker (solo, training) and in Node
   (world, ranked, verifier). Rapier's deterministic build; brains sandboxed in QuickJS WASM on both
   sides with deterministic budgets once brains travel; ranked fights run only on the server from a
@@ -288,9 +294,10 @@ Things the notes leave open or that pull against each other. To work through wit
    [training in the world](training-in-the-world.md#recommendation-gray-is-the-clay-color-is-the-soul):
    gray base, matte cosmetics, only behavior glows. Also open: does red belong to the fighting
    state or to "enemy" on health bars?
-17. **Tech choices left open.** Database (Railway Postgres?), sign in provider (Twitch login?),
+17. **Tech choices left open.** Ranked under "store nothing" (24): keep a tiny ladder on the
+   server, or defer ranked? Also sign in provider (Twitch login?),
    how long replays live (each old sim version must stay runnable), filter languages, and one
-   world or shards. (12, 21) See [tech architecture](tech-architecture.md#open-questions).
+   world or shards. (12, 21, 24) See [tech architecture](tech-architecture.md#open-questions).
 18. **Brand color and voice.** Which background color family for the face mark (violet, marigold,
    teal), and does the "clay vessel" voice fit? (22) See [identity](identity.md#open-questions-for-noah)
    and [sound](sound.md#open-questions-for-noah).
