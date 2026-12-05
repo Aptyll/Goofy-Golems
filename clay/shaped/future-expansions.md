@@ -16,8 +16,8 @@ there is no free AI quota; players who want advanced AI behaviors bring their ow
 ## Advanced behaviors (the power user door)
 
 - **The brain editor.** A code panel beside the world: edit the brain, save, the golem changes with
-  no reload; a syntax error keeps the old brain and the golem says "my brain hurts". Cut from week
-  one by note 25. (03)
+  no reload; a syntax error keeps the old brain and the golem says "my brain hurts". Postponed by
+  note 25. (03)
 - **Docs and explanation.** A rulebook for the brain (actuators, senses, abilities, how training
   writes into the brain), written for people who build on their own initiative. (25)
 - **Open the default abilities.** Punch, shove and block are already brain code; let players read,
@@ -43,10 +43,10 @@ there is no free AI quota; players who want advanced AI behaviors bring their ow
 
 ## Bodies and fights
 
-- Full active ragdoll, replacing the clay body Noah picked for week one.
-- `grip` and `drive`: grab, throw and expert joint control. (09)
+- Full active ragdoll, replacing the clay body Noah picked for the first milestone.
+- `drive`: expert joint control. (Grab and throw are in the first milestone.) (09)
 - The fight lab: the other damage models (CRACKS, TOPPLE, RING OUT, CLAY) behind one key. (10)
-- Sudden death as a world rule (shrinking ring, slippery floor). (10)
+- A slippery floor added to sudden death. (The shrinking ring is in the first milestone.) (10)
 - Deterministic replays, challenge links and clip export. (02)
 
 ## Training Ground
@@ -58,7 +58,7 @@ there is no free AI quota; players who want advanced AI behaviors bring their ow
 - Multiplayer on our own Node, Express and WebSockets backend, deployed to Railway. (08, 12)
 - Ranked 1v1 with a ladder and leaderboard; accounts only for ranked. (01, 02, 11)
 - Portals and more places: Arena, Training Ground, Challenge, Events, Hall of Fame. (04)
-- The full living world: six drives, relationship memory, spectator crowds that grow. (08)
+- A bigger living world: more golems and spectator crowds that grow. (08)
 - A golem memory that grows with every fight and goes wherever the golem goes, kept in the
   player's browser (18, 24).
 - Mobile and touch controls; settings and a color blind palette. (04, 08)
