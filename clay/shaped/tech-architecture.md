@@ -468,7 +468,9 @@ says store nothing. These pull against each other, so here are the honest option
 | **C. Trust the clients** | Nothing | **None.** Each browser reports its own wins | Free, but note 21 rules it out for ranked |
 | **D. Defer ranked** | Nothing for now | Not needed yet | Free; ranked waits until Noah picks A or B |
 
-**Recommendation: D now, B when ranked arrives.** The Saturday demo and the single player world
+**Decided (Noah, 2026-12-05, on a decision card in the project chat): D now, B when ranked
+arrives.** Nothing is stored on a server today. When ranked ships, the server stores only id, name
+and rating per ranked player, and checks fights without keeping brains. The original reasoning: The Saturday demo and the single player world
 need no server storage at all, so note 24 holds fully. When ranked comes, B keeps everything Noah
 cares about local (golems, brains, training, replays) and stores only the ladder itself, because a
 ladder nobody can see or trust is not a ladder. This is a tradeoff for Noah, not a technical
@@ -539,8 +541,9 @@ Then refine in passes: watch, name one impurity, remove it.
 
 ## Open questions
 
-1. **Ranked under "store nothing" (24):** the ladder needs a few bytes per player on a server
-   (option B in section 12), or ranked stays a trust-based or deferred feature. Which?
+1. ~~**Ranked under "store nothing" (24):** keep a tiny ladder, or defer?~~ **Decided:** defer now;
+   when ranked ships, store only id, name and rating; fights are checked without keeping brains.
+   See section 12.
 2. **Sign in:** which provider (email link, Twitch login for streamers, Google)? Twitch login
    would fit the audience (01).
 3. **Replay lifetime:** do fight records live forever (every old sim version stays runnable) or
