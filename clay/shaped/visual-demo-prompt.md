@@ -87,6 +87,7 @@ Also avoid the generic AI 3D look: a gray checkerboard or flat green plane under
 </originality>
 
 <tech>
+- Stack: plain HTML, CSS and JavaScript (ES modules) plus Three.js, the game's locked frontend stack. No frameworks (React, Vue, Svelte and the like), no bundler or build step, no TypeScript.
 - One self contained index.html. Load Three.js from cdn.jsdelivr.net/npm through an import map, pinned to an exact version (three@0.170.0 is known to work). Build every model, texture and sound in code: no other external files. Sound is optional; if you add it, start it on the first click.
 - Smooth 60 fps on a mid range laptop. Prefer cheap tricks (vertex colors, gradient ramps, fake contact shadows) to heavy post processing; use at most two post effects.
 - Soften camera shake under prefers-reduced-motion.
@@ -168,3 +169,5 @@ these passes; each line names the impurity removed.
    react to each other with emoji and thought bubbles, stylized health bars in the spirit of League
    and StarCraft II, and the knock rule (no death: stunned at 1 HP, then regen to full). Nameplates,
    bars and bubbles are named as world elements so the "world is the interface" rule still holds.
+8. **v8, locked stack:** Noah fixed the frontend as vanilla HTML, CSS, JS and Three.js with no
+   frameworks, so the prompt now says so explicitly.
