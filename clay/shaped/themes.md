@@ -7,6 +7,7 @@
 > [04 the world is the landing page](../raw/2026-12-05-04-world-is-the-landing-page.md),
 > [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
 > [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
+> [07 procedural animation transcript](../raw/2026-12-05-07-procedural-animation-transcript.md) (third party, pasted by Noah),
 > [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md).
 
 ## Product framing
@@ -68,6 +69,15 @@
 - Refined means many small changes that remove impurities until it is pure. (04)
 - Explored in depth in [the world is the landing page](the-world-is-the-landing-page.md).
 
+## Procedural means emergent
+- "Procedural" is Noah's word for the emergent behavior at the end of a system of many
+  interconnected parts. Fights are emergent, not animated. (06)
+- Beauty from math: every movement computed by an algorithm, like the procedural fish built
+  from a chain of constraints, circles and IK legs. (06, 07)
+- Working rule (synthesis): we write the rules, never the result. Brain gives intent, motors
+  try, physics decides, decoration reacts.
+- Explored in depth in [fights that emerge](fights-that-emerge.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -95,12 +105,16 @@ Things the notes leave open or that pull against each other. To work through wit
    **Answered (08):** shared with live players eventually, like Roblox or WoW. Start single
    player with AI golems that feel alive and react to each other. Ranked fights are live and
    open world; nobody dies, a loser is knocked (stunned at 1 HP, then regens to full).
-2. **"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
-   fight driven by the brain script, or a procedurally generated opponent? (02)
-   **Answered (06):** procedural means emergent. The fight comes out of a system of many
-   interconnected parts, and every movement is computed by an algorithm, not canned animation.
+2. ~~**"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
+   fight driven by the brain script, or a procedurally generated opponent? (02)~~
+   **Answered by Noah (06):** none of these exactly. Procedural means emergent: the fight comes
+   out of a system of many interconnected parts (brain, body, physics), and every movement is
+   computed by an algorithm, not canned animation. Follow up questions live in
+   [fights that emerge](fights-that-emerge.md).
 3. **Where does the AI brain run?** Client-side JS, server-side sandbox, or both? This shapes
    cheating, fairness in ranked, and how replays and challenge links work. (01)
+   Partial lead: deterministic physics would let brains run in the browser and be re-run on a
+   server for ranked. See [fights that emerge](fights-that-emerge.md#replays-links-and-fairness).
 4. **Presets vs scripting.** How does a no-code player and a script author compete on the
    same Elo ladder? Note 03 says they meet in ranked; open brains could make presets
    forkable starter brains. Is one ladder fair enough? (01, 03)
