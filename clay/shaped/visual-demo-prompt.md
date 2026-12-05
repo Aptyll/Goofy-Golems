@@ -126,6 +126,14 @@ WILD CARD: Invent a direction clearly different from all five above in material,
 </directions>
 ```
 
+## Fight feel is tested elsewhere
+
+The sketches script one fight so the styles can be compared; their hit and knock are a stand-in.
+Which damage system feels best (Noah, notes 10 and 11: 1v1 ranked, 15 to 30 second fights) is
+tested in a separate fight lab demo where `M` switches damage models live on the same seed. See
+[damage and fight feel](damage-and-fight-feel.md#how-the-demos-test-it-the-fight-lab). This
+prompt is unchanged so sketches already running stay comparable.
+
 ## How the prompt was refined
 
 Noah's definition of refined is many small changes that remove impurities. The prompt went through

@@ -299,7 +299,8 @@ Applying Noah's definition (many small changes, removing impurities until pure, 
    or a later upgrade?
 7. Can players trigger their own abilities while roaming outside combat (WASD, 02), or only
    their brain uses them?
-8. How is HP damage computed from impacts so it feels fair and readable (08)?
+8. How is HP damage computed from impacts so it feels fair and readable (08)? **Explored in**
+   [damage and fight feel](damage-and-fight-feel.md): five concepts to test live in a fight lab demo.
 
 ## Recommendation
 

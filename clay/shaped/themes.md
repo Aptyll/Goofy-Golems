@@ -9,7 +9,9 @@
 > [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
 > [07 procedural animation transcript](../raw/2026-12-05-07-procedural-animation-transcript.md) (third party, pasted by Noah),
 > [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md),
-> [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md).
+> [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md),
+> [10 quick ranked fights](../raw/2026-12-05-10-quick-ranked-fights.md),
+> [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -100,6 +102,15 @@
   physics as players, so going multiplayer swaps controllers, not systems.
 - Explored in depth in [a living world](a-living-world.md).
 
+## Ranked fights
+- Ranked is 1v1, the main mode, with a ladder and leaderboard. (11)
+- Ranked fights are quick: 15 to 30 seconds. (10)
+- The damage system is hard: try several concepts, iterate and refine them inside demos until
+  the best feel wins. (10)
+- Synthesis: five candidate models (IMPACT, CRACKS, TOPPLE, RING OUT, CLAY hybrid), a fight lab
+  that switches them live on the same seed, and sudden death at 30 s. See
+  [damage and fight feel](damage-and-fight-feel.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -164,3 +175,6 @@ Things the notes leave open or that pull against each other. To work through wit
    one standard frame in v1.
 10. **Live ability use.** Can players trigger their own abilities while roaming outside combat,
    or only their brain uses them? (02, 09)
+11. **Which damage model?** IMPACT, CRACKS, TOPPLE, RING OUT or a CLAY hybrid; decided by
+   playing them in the fight lab, not on paper. (10) Recommendation in
+   [damage and fight feel](damage-and-fight-feel.md#recommendation): IMPACT plus falls first.
