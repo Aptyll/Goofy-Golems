@@ -165,10 +165,20 @@ A small HP cost per big hit (a pinch of IMPACT) may be needed.
 
 ### 4. RING OUT: position is health
 
-**Rule.** The fight happens on the ring pad from [a living world](a-living-world.md). Being forced
-out of the ring is a knock. There is still a bar, but it measures **give**: each hit you take
-softens your reflexes (lower balance strength, weaker grip, lower max tone), so the same push sends
-you further. The bar fills up like a percent, and as it does, you become easier to push out.
+**Rule.** The fight happens on the ring pad from [a living world](a-living-world.md). **Being
+forced out of the ring costs a big chunk of HP, not an instant knock** (Noah's decision, below).
+Hits also cost a little HP, and lost HP is the **give**: the lower your bar, the softer your
+reflexes (lower balance strength, weaker grip, lower max tone), so the same push sends you
+further. One bar, two meanings that agree: low health means easy to push out.
+
+**Decided (Noah, 2026-12-05, by picking an option on a card in the project chat):** in ranked, a
+ring out costs a big chunk of HP; it does not end the fight on its own.
+
+**Proposal for how that plays.** A ring out costs about 40 HP of 100. The golem that went out
+walks back in (its get up and step reflexes do this), and the fight carries on; nothing is reset,
+so the winner of the push keeps the center. Two ring outs plus a few hits is a knock, which fits
+the 15 to 30 second budget. A ring out that brings HP to 0 is a knock like any other, so the
+dramatic "threw him out to win" moment still exists, it just has to be earned first.
 
 This is the physical, honest version of Smash Bros. percent. In Smash, knockback grows with the
 target's damage percent and shrinks with weight
@@ -186,19 +196,21 @@ Sumo bouts often last only a few seconds (Britannica, above).
 **On stream.** The best of all five for the tabletop camera: anyone can see who is near the edge.
 Big comeback moments ("he was at the edge, then threw him out!").
 
-**Time target.** Tunes with ring size and how fast give builds. Very quick fights are easy; the
-challenge is not making them too quick (a lucky shove at 3 seconds). A rule that the first few
-seconds cannot end the fight, or a starting distance from the edge, fixes that.
+**Time target.** Tunes with ring size, the ring out cost and how fast give builds. Because a ring
+out is a chunk and not a knock, a lucky shove at 3 seconds no longer ends a fight, which removes
+the "too quick" risk this concept had as an instant knock.
 
 **Cheese risks.**
 - *Center camping:* stay in the middle with max tone. Give builds anyway, and sudden death shrinks
   the ring.
 - *Edge dodge:* sidestep at the edge so a charging opponent runs out. That is a real, skillful,
   clippable move. Keep it.
+- *Walk back slowly:* stay outside to avoid being hit. The ring out cost is charged once on
+  leaving; staying outside should drain HP steadily, so coming back is always better.
 
 **Risk.** It only works inside a ring. Open world casual scuffles without a ring need another
-end condition (fall back to TOPPLE or IMPACT). It also makes the bar mean "pushability", not
-"health", which may confuse the HP bar from note 08.
+end condition (fall back to TOPPLE or IMPACT). With ring outs costing HP, the bar stays a
+normal HP bar (note 08); give is a side effect of low HP, so viewers only learn one bar.
 
 ### 5. CLAY: one bar, three sources (hybrid)
 
@@ -208,14 +220,14 @@ end condition (fall back to TOPPLE or IMPACT). It also makes the bar mean "pusha
 |---|---|---|
 | A hard hit to a soft part | small to medium chunk | IMPACT |
 | Going down (non foot part slams the floor) | big chunk | TOPPLE |
-| Forced out of the ring | instant knock | RING OUT |
+| Forced out of the ring | big chunk (about 40%) | RING OUT (Noah: a chunk, not a knock) |
 | Cracked limbs | weaker muscles, no HP | CRACKS (optional layer) |
 
 **Feel.** Every action matters a little, and the big moments matter a lot. Punchers, wrestlers
 and edge players can all win, which is good for a ladder where the meta is player code.
 
 **On stream.** Good, if the bar shows the source: a hit crumbles a block or two, a fall drops a
-whole row with a thud, a ring out shatters the bar.
+whole row with a thud, a ring out breaks off a big slab.
 
 **Time target.** Three knobs, which is both its power and its danger.
 
@@ -232,7 +244,7 @@ from what the pure versions teach.
 | 1 IMPACT | high | high | easy (one knob) | medium | low | medium |
 | 2 CRACKS | high | medium | hard (drags) | medium | high | very high |
 | 3 TOPPLE | high | high | easy | medium | low | medium |
-| 4 RING OUT | high | very high | easy, maybe too fast | high | low (needs ring) | low |
+| 4 RING OUT | high | very high | easy | high | low (needs ring) | low |
 | 5 CLAY hybrid | high | high | medium | depends on mix | medium | high |
 
 These are judgments before any playtest. The demo replaces this table.
@@ -306,7 +318,8 @@ Noah's "refined": many small changes that remove impurities until pure. (04)
 
 ## Open questions
 
-1. Is a ring out a full knock, or just a big chunk of HP? (A full knock is cleaner and faster.)
+1. ~~Is a ring out a full knock, or just a big chunk of HP?~~ **Answered (Noah, 2026-12-05):** a
+   big chunk of HP. Still open: how big (40% proposed), and whether staying outside drains HP.
 2. Should open world casual scuffles, which have no ring, use the same model as ranked, or a
    simpler one?
 3. Is three falls (TOPPLE) the right number, or should it scale so that ranked lasts 15 to 30 s
