@@ -1,0 +1,83 @@
+# Themes
+
+> **Claude's synthesis.** This is an interpretation of the raw notes, not Noah's words.
+> Each line cites the note it came from. Raw notes: [01 the pitch](../raw/2026-12-05-01-the-pitch.md),
+> [02 camera, combat, onboarding](../raw/2026-12-05-02-camera-combat-onboarding.md),
+> [03 training ground, two front doors](../raw/2026-12-05-03-training-ground-two-doors.md).
+
+## Product framing
+- Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
+  challenges like "no punching, only shoving") are things the site hosts, not what it is. (03)
+- New players and developers both matter; community is what keeps them. (03)
+
+## Two front doors, one game
+- **Players:** style, watch a fight, share a clip. Done in 2 minutes, no code. (02, 03)
+- **Builders:** Training Ground, AI prompt kit, clear rulebook. Hours deep. (01, 03)
+- They meet in ranked: a preset golem can face a carefully trained one. (01, 03)
+
+## Core loop
+- **Style, Train, Fight.** The three verbs of the game. (01)
+- The first session runs the loop in miniature: name and customize, then straight into a
+  fight you watch, then back to the client to style, train, upgrade and climb. (02)
+
+## Watching, not controlling
+- In combat you lose control and watch your golem fight on its own. (02)
+- You can walk your golem around a world with WASD outside of combat. (02)
+- This makes training the real skill: what you taught the golem is what plays. (01, 02)
+
+## Brains you can program
+- Golems run a "brain" JS file. Players can ask AI to write one in plain language (NLP). (01)
+- The game provides the environment, engine, framework and language for training. (01)
+- Aimed squarely at the hacker, bot and scripting crowd, while presets keep it easy to start. (01)
+
+## The Training Ground (heart of the site)
+- Code beside golem, live reload on save. (03)
+- Debug overlays: vision range, aim, tracked enemy. (03)
+- Thought bubbles the brain can trigger ("PUNCH TIME"). Debug tool and likely the most
+  clippable feature. (03)
+- Slow motion, pause, step-by-step. (03)
+- Training dummies with fixed behaviors (still, runner, charger, dodger). (03)
+- Drills double as the tutorial: learn by doing. (03)
+- Flagged by Noah as a real chunk of work. (03)
+
+## Community
+- Open brains: opt-in sharing, fork and remix, credit chains. (03)
+- Golem of the Week (site and YouTube), hall of fame for event winners. (03)
+
+## Streamers and their chat
+- Built for Twitch streamers playing with their communities. (01)
+- Chat co-writes the prompt that trains the streamer's golem. (02)
+
+## Virality
+- No sign-up to play; sign-up only for ranked. (02)
+- Ranked ladder with Elo, easy to share. (01)
+- "My golem vs yours" challenge links. (02)
+- Built for clips: goofy physics, golems flying across the arena, silly names and looks. (02)
+
+## Look and camera
+- High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
+  though it is really an angled perspective camera. (02)
+- Polished default, with freedom to change zoom and angle. (02)
+- References: League of Legends, StarCraft II, Minecraft Dungeons cameras. (02)
+- Blocky look, but an original visual style that avoids Mojang's IP. (02)
+
+## Open questions
+Things the notes leave open or that pull against each other. To work through with Noah.
+
+1. **Combat trigger in the world.** If anyone can attack your golem while you walk around,
+   is the world shared with other players, or is WASD roaming a solo or hub space? (02)
+2. **"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
+   fight driven by the brain script, or a procedurally generated opponent? (02)
+3. **Where does the AI brain run?** Client-side JS, server-side sandbox, or both? This shapes
+   cheating, fairness in ranked, and how replays and challenge links work. (01)
+4. **Presets vs scripting.** How does a no-code player and a script author compete on the
+   same Elo ladder? Note 03 says they meet in ranked; open brains could make presets
+   forkable starter brains. Is one ladder fair enough? (01, 03)
+5. **Chat training mechanics.** How does a whole chat agree on one prompt: voting, a
+   queue, the streamer picks? (02)
+6. **First fight opponent.** Who does a brand new golem fight right after creation: a bot,
+   a recorded real player golem, or a live player? (02)
+7. **"v1" and IronJam.** Note 03 mentions practice fights "from v1" and an IronJam event.
+   Is there an earlier version or jam doc worth capturing as a raw note? (03)
+8. **Training Ground scope.** It is the heart of the site and a big build. What is the
+   smallest version that still feels like the heart? (03)
