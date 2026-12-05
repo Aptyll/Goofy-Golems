@@ -8,7 +8,8 @@
 > [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
 > [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
 > [07 procedural animation transcript](../raw/2026-12-05-07-procedural-animation-transcript.md) (third party, pasted by Noah),
-> [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md).
+> [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md),
+> [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -78,6 +79,17 @@
   try, physics decides, decoration reacts.
 - Explored in depth in [fights that emerge](fights-that-emerge.md).
 
+## Parts, physics and player-built abilities
+- Golems are built from parts and physics. Style is purely cosmetic. (09)
+- Built in: only basic movement and interactions. Punch, shove, grab, throw and block are
+  abilities players program; the game ships defaults; players customize them and can build
+  their own ability UI with AI. (09)
+- The core foundation is the golem interacting with the world. (09)
+- A realistic simulation, not a fantasy MOBA: no unique abilities that go against reality. (09)
+- Synthesis: a physical frame with a weightless cosmetic shell, and a tiny actuator API
+  (reach, grip, tone, lean, drive) that every ability, including our defaults, is built from.
+  See [fights that emerge](fights-that-emerge.md#the-minimal-actuator-api-proposal).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -115,9 +127,12 @@ Things the notes leave open or that pull against each other. To work through wit
    cheating, fairness in ranked, and how replays and challenge links work. (01)
    Partial lead: deterministic physics would let brains run in the browser and be re-run on a
    server for ranked. See [fights that emerge](fights-that-emerge.md#replays-links-and-fairness).
+   Note 09 raises the stakes: abilities are player code too, so they run wherever brains run.
 4. **Presets vs scripting.** How does a no-code player and a script author compete on the
    same Elo ladder? Note 03 says they meet in ranked; open brains could make presets
    forkable starter brains. Is one ladder fair enough? (01, 03)
+   Note 09 helps: everyone gets the same default abilities and, if frames are standard, the
+   same body. Presets differ from builders only in brain and ability code.
 5. **Chat training mechanics.** How does a whole chat agree on one prompt: voting, a
    queue, the streamer picks? (02)
 6. **First fight opponent.** Who does a brand new golem fight right after creation: a bot,
@@ -126,3 +141,9 @@ Things the notes leave open or that pull against each other. To work through wit
    Is there an earlier version or jam doc worth capturing as a raw note? (03)
 8. **Training Ground scope.** It is the heart of the site and a big build. What is the
    smallest version that still feels like the heart? (03)
+9. **Frame: standard or built?** Style is cosmetic and golems are built from parts (09). Is the
+   physical frame the same for everyone, or built within a budget (weight classes, points)?
+   Recommendation in [fights that emerge](fights-that-emerge.md#frame-and-shell-cosmetic-and-physical-at-once):
+   one standard frame in v1.
+10. **Live ability use.** Can players trigger their own abilities while roaming outside combat,
+   or only their brain uses them? (02, 09)
