@@ -14,7 +14,10 @@
 > [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md),
 > [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md),
 > [14 streamer questions are hard](../raw/2026-12-05-14-streamer-questions-are-hard.md),
-> [15 first game Elo number](../raw/2026-12-05-15-first-game-elo-number.md).
+> [15 first game Elo number](../raw/2026-12-05-15-first-game-elo-number.md),
+> [16 train two ways, gray golems](../raw/2026-12-05-16-train-two-ways-gray-golems.md),
+> [17 presets improve through play](../raw/2026-12-05-17-presets-improve-through-play.md),
+> [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -130,6 +133,26 @@
   creator codes and chat-earned items for streamers, Stripe Checkout with local prices, accounts 13+.
 - Explored in depth in [free to play, paid shell](free-to-play-paid-shell.md).
 
+## Training in the world
+- "Train" means two things: adding to your golem's brain script, and standing on a train button
+  in an in-game area so the golem enters a training mode in the world and improves its code by
+  running the simulation in real time (reinforcement or machine learning). (16)
+- Synthesis: a golem cannot rewrite its own code, but it can **turn your knobs**. Brains declare
+  bounded tunable numbers; the pad runs CMA-ES with blue ghost copies sparring live; the result
+  comes back as a diff you accept or reject. Drills and dummies (03) become the rewards and
+  opponents. Small learned reflexes and an AI code coach come later.
+- Presets should improve through play and training too. (17) Synthesis: preset brains ship
+  with knobs, so the pad works without code and casual fights nudge them one undoable step at a time.
+- A golem's memory persists and improves with every fight; its brain goes wherever it goes; a
+  persistent, MMO-like experience. (18) Synthesis: one golem record (code, knobs, bounded memory,
+  history), in IndexedDB now and server owned later, fingerprinted as a whole at the ring.
+- Synthesis: for ranked, limit the search space (knob count, ranges, reflex size), not the clock.
+- Golems are all gray; color shows behavior: red for fights, blue for training. (16)
+- Synthesis: **gray is the clay, color is the soul.** Gray base for everyone, cosmetics are
+  matte, only behavior glows (eyes, cracks, rim light, ground ring). Knocked golems go dark,
+  then relight as they regen. Sold cosmetics (13) follow the same rule.
+- Explored in depth in [training in the world](training-in-the-world.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -178,6 +201,8 @@ Things the notes leave open or that pull against each other. To work through wit
    forkable starter brains. Is one ladder fair enough? (01, 03)
    Note 09 helps: everyone gets the same default abilities and, if frames are standard, the
    same body. Presets differ from builders only in brain and ability code.
+   Note 17 helps further: presets improve through play and training, so the gap is the plan, not
+   whether the golem grows. See [training in the world](training-in-the-world.md#presets-learn-too-17).
 5. **Chat training mechanics.** How does a whole chat agree on one prompt: voting, a
    queue, the streamer picks? (02)
    Proposal (14 research, not decided): the brain has a few named slots (Opener, When hurt...).
@@ -214,3 +239,11 @@ Things the notes leave open or that pull against each other. To work through wit
    stream, brains locked), then streamer brackets on the same machine, then a `!join` crowd once
    the world can carry dozens of golems.
    See [streamers and chat](streamers-and-chat.md#q3-can-viewers-enter-their-own-golems).
+15. **What should training produce?** Better values for a plan you wrote (knobs), or brand new
+   behavior (needs an AI code coach on a server)? And how long is a satisfying pad session? (16)
+   See [training in the world](training-in-the-world.md#open-questions).
+16. **Gray golems vs styling.** Golems are gray with state colors (16), but players style freely
+   and buy cosmetics (04, 09, 13). Recommendation in
+   [training in the world](training-in-the-world.md#recommendation-gray-is-the-clay-color-is-the-soul):
+   gray base, matte cosmetics, only behavior glows. Also open: does red belong to the fighting
+   state or to "enemy" on health bars?
