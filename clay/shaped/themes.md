@@ -13,7 +13,8 @@
 > [10 quick ranked fights](../raw/2026-12-05-10-quick-ranked-fights.md),
 > [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md),
 > [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md),
-> [14 streamer questions are hard](../raw/2026-12-05-14-streamer-questions-are-hard.md).
+> [14 streamer questions are hard](../raw/2026-12-05-14-streamer-questions-are-hard.md),
+> [15 first game Elo number](../raw/2026-12-05-15-first-game-elo-number.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -112,6 +113,9 @@
 ## Ranked fights
 - Ranked is 1v1, the main mode, with a ladder and leaderboard. (11)
 - Ranked fights are quick: 15 to 30 seconds. (10)
+- On the ladder after your first game: unranked, then straight to a plain Elo number. No brackets,
+  no tiers like Silver. (15) Synthesis: Glicko-2 math shown as that one number, no question mark;
+  see [a living world](a-living-world.md#the-number-noah-15).
 - The damage system is hard: try several concepts, iterate and refine them inside demos until
   the best feel wins. (10)
 - Synthesis: five candidate models (IMPACT, CRACKS, TOPPLE, RING OUT, CLAY hybrid), a fight lab
