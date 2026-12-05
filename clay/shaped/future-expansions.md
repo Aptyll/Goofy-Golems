@@ -4,7 +4,7 @@
 > Sources: [20 bring your own AI](../raw/2026-12-05-20-bring-your-own-ai.md),
 > [19 first milestone Saturday](../raw/2026-12-05-19-first-milestone-saturday.md),
 > [24 client side training, bring your own key](../raw/2026-12-05-24-client-side-training-byo-key.md),
-> [25 new players first, abstract goals](../raw/2026-12-05-25-new-players-first-abstract-goals.md), and the cut list in
+> [25 new players first, abstract goals](../raw/2026-12-05-25-goals-not-code-for-new-players.md), and the cut list in
 > [first milestone: the Saturday demo](first-milestone-saturday.md).
 > Order inside each group is a rough guess at value, not a commitment.
 

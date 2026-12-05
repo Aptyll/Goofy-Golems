@@ -5,7 +5,7 @@
 > [20 bring your own AI](../raw/2026-12-05-20-bring-your-own-ai.md),
 > [23 training is real-time RL](../raw/2026-12-05-23-training-is-real-time-rl.md),
 > [24 client side training, bring your own key](../raw/2026-12-05-24-client-side-training-byo-key.md),
-> [25 new players first, abstract goals](../raw/2026-12-05-25-new-players-first-abstract-goals.md),
+> [25 new players first, abstract goals](../raw/2026-12-05-25-goals-not-code-for-new-players.md),
 > [12 tech stack](../raw/2026-12-05-12-tech-stack.md),
 > [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md),
 > [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md),
