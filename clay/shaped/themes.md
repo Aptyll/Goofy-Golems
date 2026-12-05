@@ -12,7 +12,8 @@
 > [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md),
 > [10 quick ranked fights](../raw/2026-12-05-10-quick-ranked-fights.md),
 > [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md),
-> [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md).
+> [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md),
+> [14 streamer questions are hard](../raw/2026-12-05-14-streamer-questions-are-hard.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -56,6 +57,11 @@
 ## Streamers and their chat
 - Built for Twitch streamers playing with their communities. (01)
 - Chat co-writes the prompt that trains the streamer's golem. (02)
+- Noah finds the streamer questions hard and has no answers yet, so they were researched. (14)
+- Working rule (synthesis): chat shapes the golem between fights and reacts during them; it never
+  steers. Fights are watched, not controlled (02), so stream delay stops mattering.
+- Explored in depth in [streamers and chat](streamers-and-chat.md): co-prompting, the moment chat
+  loses it, viewer golems, safety for chat written prompts, clip principles.
 
 ## Virality
 - No sign-up to play; sign-up only for ranked. (02)
@@ -170,6 +176,11 @@ Things the notes leave open or that pull against each other. To work through wit
    same body. Presets differ from builders only in brain and ability code.
 5. **Chat training mechanics.** How does a whole chat agree on one prompt: voting, a
    queue, the streamer picks? (02)
+   Proposal (14 research, not decided): the brain has a few named slots (Opener, When hurt...).
+   Each 60 to 90 s training round opens one; chat suggests, the streamer picks from a short list
+   (or toggles a chat vote), and the winner is credited by name in the golem's thought bubble.
+   Chat text is compiled into actuator rules, never pasted on screen or run as code.
+   See [streamers and chat](streamers-and-chat.md#q1-how-should-chat-co-prompt).
 6. **First fight opponent.** Who does a brand new golem fight right after creation: a bot,
    a recorded real player golem, or a live player? (02)
    Partial lead (08 synthesis): an AI golem with a scrappy personality starts a casual scuffle,
@@ -190,3 +201,12 @@ Things the notes leave open or that pull against each other. To work through wit
 12. **Money and respect.** Do passes expire, are items priced in real money or coins, what cut do
    streamers get from creator codes, and are accounts 13+? (13) Recommendations in
    [free to play, paid shell](free-to-play-paid-shell.md#open-questions-for-noah).
+13. **The moment chat loses it.** Which moment do we design around? (14)
+   Proposal: "the dumb idea chat wrote wins the fight": a credited plan fires in a thought bubble,
+   stacked on a prediction upset and a physics yeet.
+   See [streamers and chat](streamers-and-chat.md#q2-what-moment-makes-chat-lose-it).
+14. **Viewer golems on stream.** Can viewers enter their golems into the streamer's world or a
+   bracket? (14) Proposal: yes. First a challenger queue using challenge links (1v1, unranked on
+   stream, brains locked), then streamer brackets on the same machine, then a `!join` crowd once
+   the world can carry dozens of golems.
+   See [streamers and chat](streamers-and-chat.md#q3-can-viewers-enter-their-own-golems).
