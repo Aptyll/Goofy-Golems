@@ -103,7 +103,7 @@ Also avoid the generic AI 3D look: a gray checkerboard or flat green plane under
 <deliver>
 1. Put the sketch in clay/sketches/<direction-name>/ (lowercase): index.html, ART_DIRECTION.md and the PNG shots. Touch no other files, so the parallel threads never conflict.
 2. Publish index.html as an Artifact so Noah can play it in one click.
-3. Open a pull request from a feature branch and merge it yourself without waiting for review (project rule).
+3. Open a pull request from a feature branch and merge it yourself without waiting for review (project rule). After the merge, the sketch should also be live on the project's GitHub Pages site at https://aptyll.github.io/Goofy-Golems/clay/sketches/<direction-name>/ ; check it loads and include that link too.
 4. Reply to Noah with the Artifact link, the idle shot, and three lines: the direction in one sentence, what works best, and what you would explore next. Do not stop to ask him questions; make the calls yourself and note them.
 </deliver>
 
