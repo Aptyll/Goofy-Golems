@@ -256,19 +256,49 @@ without asking.
 
 ### Keeping the ladder honest
 
-- **Glicko-2, not plain Elo,** so a new or returning player's rating moves fast until we are sure.
+- **One number, from the first game (Noah, [15](../raw/2026-12-05-15-first-game-elo-number.md)).**
+  Unranked until your first ranked fight, then you are on the ladder with a plain number. No
+  tiers, no brackets, no Silver. See "The number" below.
+- **Glicko-2 under the hood, shown as that one number,** so a new or returning player's number
+  moves fast until we are sure, then settles. Players never see the deviation.
 - **No rating from AI golems.** Fights against AI are always casual. Ranked means people.
 - **Rating window.** A challenge counts as ranked only if the two ratings are within a band;
   outside it, it is a casual scuffle. This stops high rated players farming beginners in the yard,
   and stops cherry picking.
 - **Diminishing rematches.** Each rematch against the same opponent in a rolling window counts
-  less. Leaderboards require a minimum number of distinct opponents.
+  less. You are on the ladder after one game, but farming one opponent barely moves your number.
 - **A queue as well as challenges.** Open world challenges are the fun, social path; a "find me a
   fight" portal (Arena) is the fair matchmaking path. Both feed one ladder.
 - **Replays as proof.** Because fights are deterministic, any reported result can be re-run on the
   server.
 - **Griefing tools:** block (blocked players cannot challenge you or bonk you), a short cooldown
   after declining, and the "set" window after a knock.
+
+### The number (Noah, 15)
+
+Noah: after your first game you go from unranked to your first Elo number; no brackets, no
+Silver, just a number. ([15](../raw/2026-12-05-15-first-game-elo-number.md))
+
+*Claude's recommendation:* keep Glicko-2's math and show only its rating, as a whole number.
+
+- **Why not plain Elo.** Plain Elo moves everyone by the same step size, so a new player needs
+  many fights to reach their real level, and a returning player's old number is trusted as if it
+  were fresh. Glicko-2 tracks how sure it is about each player (the rating deviation) and moves
+  unsure players faster. ([Wikipedia](https://en.wikipedia.org/wiki/Glicko_rating_system))
+- **Why it still looks like Elo.** Players and streamers only see one number, which goes up when
+  you win and down when you lose, starting from the same value for everyone. People will call
+  it Elo, and that is fine.
+- **Where we differ from others.** Lichess also uses Glicko-2 with everyone starting at 1500, but
+  marks a rating with a question mark while its deviation is above 110, and only lists players on
+  leaderboards after 30 rated games and a deviation below 75
+  ([Lichess FAQ](https://lichess.org/faq)). Noah's rule is simpler: **no question mark, and on the
+  ladder after one game.** The deviation still works silently: your first few numbers jump a lot,
+  then settle.
+- **Starting point.** Everyone starts at 1500 (the Glicko default). After the first ranked fight
+  the number is shown, for example 1662 after a win. The first fight against a strong opponent
+  moves it most.
+- **No tiers anywhere.** No names, colors or badges for rating bands. Rank position (#4,512) and
+  the number itself are the only status. Season resets, if any, are an open question.
 
 ## Part 5: stylized health bars
 
