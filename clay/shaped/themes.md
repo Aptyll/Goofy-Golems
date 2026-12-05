@@ -19,7 +19,8 @@
 > [16 train two ways, gray golems](../raw/2026-12-05-16-train-two-ways-gray-golems.md),
 > [17 presets improve through play](../raw/2026-12-05-17-presets-improve-through-play.md),
 > [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md),
-> [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md).
+> [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md),
+> [22 sound and identity](../raw/2026-12-05-22-sound-and-identity.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -198,6 +199,16 @@
 - The world should feel alive and populated: AI golems with personality, small reactions,
   emoji and thought bubbles. (08)
 
+## Sound and identity
+- The logo, PFPs and banners come from the game's own assets on a clean background color: our
+  own golem face as the PFP, the world environment as the banner. (22)
+- Synthesis: the golem face is the one mark (gray clay head, two glowing eyes, no text), on one
+  brand color that is neither red nor blue, exported from a "photo booth" page that renders the
+  real models. Explored in [identity](identity.md).
+- Synthesis: sound is computed like motion. Impacts come from physics impulse and material, golems
+  speak in "clay mumble" blips seeded per golem, and all music is owned outright so streams stay
+  DMCA safe. Explored in [sound](sound.md).
+
 ## Open questions
 Things the notes leave open or that pull against each other. To work through with Noah.
 
@@ -280,3 +291,6 @@ Things the notes leave open or that pull against each other. To work through wit
 17. **Tech choices left open.** Database (Railway Postgres?), sign in provider (Twitch login?),
    how long replays live (each old sim version must stay runnable), filter languages, and one
    world or shards. (12, 21) See [tech architecture](tech-architecture.md#open-questions).
+18. **Brand color and voice.** Which background color family for the face mark (violet, marigold,
+   teal), and does the "clay vessel" voice fit? (22) See [identity](identity.md#open-questions-for-noah)
+   and [sound](sound.md#open-questions-for-noah).
