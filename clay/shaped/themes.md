@@ -11,7 +11,8 @@
 > [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md),
 > [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md),
 > [10 quick ranked fights](../raw/2026-12-05-10-quick-ranked-fights.md),
-> [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md).
+> [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md),
+> [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -111,6 +112,14 @@
   that switches them live on the same seed, and sudden death at 30 s. See
   [damage and fight feel](damage-and-fight-feel.md).
 
+## Free to play, paid shell
+- Free to play. Cosmetics are bought with Stripe: battle pass and more. Browser only for now. (13)
+- Working rule (synthesis): if it changes the simulation, it is not for sale. Brains read the frame,
+  never the shell, so cosmetics cannot help a golem win. (09, 13)
+- Synthesis: no loot boxes, real-money prices, a pass with a real free track that never expires,
+  creator codes and chat-earned items for streamers, Stripe Checkout with local prices, accounts 13+.
+- Explored in depth in [free to play, paid shell](free-to-play-paid-shell.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -178,3 +187,6 @@ Things the notes leave open or that pull against each other. To work through wit
 11. **Which damage model?** IMPACT, CRACKS, TOPPLE, RING OUT or a CLAY hybrid; decided by
    playing them in the fight lab, not on paper. (10) Recommendation in
    [damage and fight feel](damage-and-fight-feel.md#recommendation): IMPACT plus falls first.
+12. **Money and respect.** Do passes expire, are items priced in real money or coins, what cut do
+   streamers get from creator codes, and are accounts 13+? (13) Recommendations in
+   [free to play, paid shell](free-to-play-paid-shell.md#open-questions-for-noah).
