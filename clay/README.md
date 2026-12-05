@@ -10,6 +10,7 @@ the same way a golem gets made:
 | Raw | [`raw/`](raw/) | Noah's notes, research and thoughts, saved word for word | Noah (Claude only transcribes) |
 | Shaped | [`shaped/`](shaped/) | Themes, design explorations, solutions, open questions, decision log | Claude and Noah, always citing raw notes |
 | Fired | [`fired/`](fired/) | Settled, hardened docs: Vision, GDD, design principles, goals | Promoted from shaped once Noah agrees |
+| Sketches | [`sketches/`](sketches/) | Playable concept art: one folder per visual direction, made from [the sketch prompt](shaped/visual-demo-prompt.md) | Claude, one thread per direction |
 
 ## Rules of the notebook
 

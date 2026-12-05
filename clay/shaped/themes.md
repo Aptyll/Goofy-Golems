@@ -4,7 +4,9 @@
 > Each line cites the note it came from. Raw notes: [01 the pitch](../raw/2026-12-05-01-the-pitch.md),
 > [02 camera, combat, onboarding](../raw/2026-12-05-02-camera-combat-onboarding.md),
 > [03 training ground, two front doors](../raw/2026-12-05-03-training-ground-two-doors.md),
-> [04 the world is the landing page](../raw/2026-12-05-04-world-is-the-landing-page.md).
+> [04 the world is the landing page](../raw/2026-12-05-04-world-is-the-landing-page.md),
+> [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
+> [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -72,6 +74,15 @@
 - References: League of Legends, StarCraft II, Minecraft Dungeons cameras. (02)
 - Blocky look, but an original visual style that avoids Mojang's IP. (02)
 
+## Look and motion
+- Concept art stage: Noah wants interactive visual sketches of the end goal, several
+  directions side by side, to pick from and build a vision. (05)
+- Learn from the styles of Minecraft Dungeons, StarCraft II and League of Legends. (05)
+  Research: [visual-style-lessons.md](visual-style-lessons.md). Prompt for the sketch threads:
+  [visual-demo-prompt.md](visual-demo-prompt.md).
+- Motion is procedural: computed by algorithms, beautiful because it is math bringing
+  characters to life; fights are emergent. (06)
+
 ## Open questions
 Things the notes leave open or that pull against each other. To work through with Noah.
 
@@ -79,6 +90,8 @@ Things the notes leave open or that pull against each other. To work through wit
    is the world shared with other players, or is WASD roaming a solo or hub space? (02)
 2. **"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
    fight driven by the brain script, or a procedurally generated opponent? (02)
+   **Answered (06):** procedural means emergent. The fight comes out of a system of many
+   interconnected parts, and every movement is computed by an algorithm, not canned animation.
 3. **Where does the AI brain run?** Client-side JS, server-side sandbox, or both? This shapes
    cheating, fairness in ranked, and how replays and challenge links work. (01)
 4. **Presets vs scripting.** How does a no-code player and a script author compete on the
