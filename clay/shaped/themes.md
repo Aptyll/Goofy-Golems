@@ -3,7 +3,8 @@
 > **Claude's synthesis.** This is an interpretation of the raw notes, not Noah's words.
 > Each line cites the note it came from. Raw notes: [01 the pitch](../raw/2026-12-05-01-the-pitch.md),
 > [02 camera, combat, onboarding](../raw/2026-12-05-02-camera-combat-onboarding.md),
-> [03 training ground, two front doors](../raw/2026-12-05-03-training-ground-two-doors.md).
+> [03 training ground, two front doors](../raw/2026-12-05-03-training-ground-two-doors.md),
+> [04 the world is the landing page](../raw/2026-12-05-04-world-is-the-landing-page.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -53,6 +54,16 @@
 - Ranked ladder with Elo, easy to share. (01)
 - "My golem vs yours" challenge links. (02)
 - Built for clips: goofy physics, golems flying across the arena, silly names and looks. (02)
+
+## The world is the landing page
+- No traditional landing page: the link drops players straight into the world with their
+  character. (04)
+- Walk between areas WoW style; portals you stand on replace pages. "Just game all the time." (04)
+- Customize in real time in the world (gear, transmog style), inspired by WoW and Roblox, not
+  copied. (04)
+- Players should always be in the world, moving, seeing its beauty. Good visuals matter. (04)
+- Refined means many small changes that remove impurities until it is pure. (04)
+- Explored in depth in [the world is the landing page](the-world-is-the-landing-page.md).
 
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
