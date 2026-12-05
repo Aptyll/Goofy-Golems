@@ -123,6 +123,9 @@
 - On the ladder after your first game: unranked, then straight to a plain Elo number. No brackets,
   no tiers like Silver. (15) Synthesis: Glicko-2 math shown as that one number, no question mark;
   see [a living world](a-living-world.md#the-number-noah-15).
+- Decided by Noah (2026-12-05, decision card in project chat): in ranked, being pushed out of the
+  ring costs a big chunk of HP, not an instant knock. See
+  [damage and fight feel](damage-and-fight-feel.md#4-ring-out-position-is-health).
 - The damage system is hard: try several concepts, iterate and refine them inside demos until
   the best feel wins. (10)
 - Synthesis: five candidate models (IMPACT, CRACKS, TOPPLE, RING OUT, CLAY hybrid), a fight lab
