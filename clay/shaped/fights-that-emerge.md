@@ -232,7 +232,7 @@ makes that gap real; the job is to make it readable and clippable:
 
 ## Replays, links and fairness
 
-If the physics is deterministic (Rapier JS claims cross-platform determinism) and brains are
+If the physics is deterministic (only Rapier's `-deterministic` build guarantees cross-platform determinism; see [tech architecture](tech-architecture.md#3-physics-engine)) and brains are
 deterministic too (seeded random provided by the game, no clock access, our own trig instead of
 `Math.sin`), then **a whole fight is just: engine version + arena + seed + two brains.**
 

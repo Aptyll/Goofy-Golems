@@ -12,12 +12,14 @@
 > [09 parts, physics, player abilities](../raw/2026-12-05-09-parts-physics-player-abilities.md),
 > [10 quick ranked fights](../raw/2026-12-05-10-quick-ranked-fights.md),
 > [11 ranked is 1v1](../raw/2026-12-05-11-ranked-is-1v1.md),
+> [12 tech stack](../raw/2026-12-05-12-tech-stack.md),
 > [13 free to play, cosmetics, browser only](../raw/2026-12-05-13-free-to-play-cosmetics-browser.md),
 > [14 streamer questions are hard](../raw/2026-12-05-14-streamer-questions-are-hard.md),
 > [15 first game Elo number](../raw/2026-12-05-15-first-game-elo-number.md),
 > [16 train two ways, gray golems](../raw/2026-12-05-16-train-two-ways-gray-golems.md),
 > [17 presets improve through play](../raw/2026-12-05-17-presets-improve-through-play.md),
-> [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md).
+> [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md),
+> [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -164,6 +166,19 @@
   everything cut is parked in [future expansions](future-expansions.md). Raw notes:
   [19](../raw/2026-12-05-19-first-milestone-saturday.md), [20](../raw/2026-12-05-20-bring-your-own-ai.md).
 
+## Tech architecture
+- Stack: HTML, CSS, vanilla JS and three.js on the frontend, no frameworks; Node.js, Express and
+  WebSockets on the backend; Railway for deployment; our own multiplayer and networking. (12)
+- Design against local cheats; ranked needs server side authority. (21)
+- Strict moderation: no profanity in chat or names. (21)
+- Not designing for mobile now: desktop browsers only. (21)
+- Synthesis: one `shared/` sim in plain JS runs in a browser worker (solo, training) and in Node
+  (world, ranked, verifier). Rapier's deterministic build; brains sandboxed in QuickJS WASM on both
+  sides with deterministic budgets once brains travel; ranked fights run only on the server from a
+  re-runnable fight record; `ws` with snapshots and interpolation; no build step; server side
+  profanity filter. For Saturday, only the cheap parts: `shared/`, the worker, plain data, the
+  determinism rules. See [tech architecture](tech-architecture.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
@@ -207,6 +222,10 @@ Things the notes leave open or that pull against each other. To work through wit
    Further lead (08 synthesis): since players watch rather than control fights, a ranked fight
    can run fully on an authoritative server with brains locked at the start, with no client
    prediction needed. See [a living world](a-living-world.md#part-2-build-single-player-as-if-it-were-multiplayer).
+   **Answered (12, 21 plus synthesis):** both, with one engine. Brains run in QuickJS compiled to
+   WASM in the browser for play and training, and on the server for ranked, which is server
+   authoritative (21): brains are uploaded and locked at the start, clients never report results.
+   See [tech architecture](tech-architecture.md#5-ranked-and-local-cheats-21).
 4. **Presets vs scripting.** How does a no-code player and a script author compete on the
    same Elo ladder? Note 03 says they meet in ranked; open brains could make presets
    forkable starter brains. Is one ladder fair enough? (01, 03)
@@ -258,3 +277,6 @@ Things the notes leave open or that pull against each other. To work through wit
    [training in the world](training-in-the-world.md#recommendation-gray-is-the-clay-color-is-the-soul):
    gray base, matte cosmetics, only behavior glows. Also open: does red belong to the fighting
    state or to "enemy" on health bars?
+17. **Tech choices left open.** Database (Railway Postgres?), sign in provider (Twitch login?),
+   how long replays live (each old sim version must stay runnable), filter languages, and one
+   world or shards. (12, 21) See [tech architecture](tech-architecture.md#open-questions).
