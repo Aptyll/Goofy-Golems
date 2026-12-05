@@ -20,7 +20,7 @@
 > [17 presets improve through play](../raw/2026-12-05-17-presets-improve-through-play.md),
 > [18 golem memory persists](../raw/2026-12-05-18-golem-memory-persists.md),
 > [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md),
-> [24 local first, no server storage](../raw/2026-12-05-24-local-first-no-server-storage.md),
+> [24 client side training, bring your own key](../raw/2026-12-05-24-client-side-training-byo-key.md),
 > [22 sound and identity](../raw/2026-12-05-22-sound-and-identity.md).
 
 ## Product framing

@@ -3,7 +3,7 @@
 > **Claude's synthesis.** This is an interpretation and refinement of Noah's notes, not Noah's words.
 > Main sources: [12 tech stack](../raw/2026-12-05-12-tech-stack.md) and
 > [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md) and
-> [24 local first, no server storage](../raw/2026-12-05-24-local-first-no-server-storage.md).
+> [24 client side training, bring your own key](../raw/2026-12-05-24-client-side-training-byo-key.md).
 > Builds on [a living world](a-living-world.md) (the sim is a server, even today; every golem is a
 > player slot), [fights that emerge](fights-that-emerge.md) (determinism, the actuator API, replays),
 > [damage and fight feel](damage-and-fight-feel.md) (the fight lab) and
