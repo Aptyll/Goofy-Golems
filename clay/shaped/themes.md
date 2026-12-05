@@ -7,7 +7,8 @@
 > [04 the world is the landing page](../raw/2026-12-05-04-world-is-the-landing-page.md),
 > [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
 > [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
-> [07 procedural animation transcript](../raw/2026-12-05-07-procedural-animation-transcript.md) (third party, pasted by Noah).
+> [07 procedural animation transcript](../raw/2026-12-05-07-procedural-animation-transcript.md) (third party, pasted by Noah),
+> [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md).
 
 ## Product framing
 - Goofy Golems is the product. Events (IronJam first, then weekly tournaments, themed
@@ -92,12 +93,18 @@
   [visual-demo-prompt.md](visual-demo-prompt.md).
 - Motion is procedural: computed by algorithms, beautiful because it is math bringing
   characters to life; fights are emergent. (06)
+- Stylized health bars above characters, League and StarCraft II style. (08)
+- The world should feel alive and populated: AI golems with personality, small reactions,
+  emoji and thought bubbles. (08)
 
 ## Open questions
 Things the notes leave open or that pull against each other. To work through with Noah.
 
 1. **Combat trigger in the world.** If anyone can attack your golem while you walk around,
    is the world shared with other players, or is WASD roaming a solo or hub space? (02)
+   **Answered (08):** shared with live players eventually, like Roblox or WoW. Start single
+   player with AI golems that feel alive and react to each other. Ranked fights are live and
+   open world; nobody dies, a loser is knocked (stunned at 1 HP, then regens to full).
 2. ~~**"Fight a procedural."** Does this mean a procedurally generated arena, a procedural
    fight driven by the brain script, or a procedurally generated opponent? (02)~~
    **Answered by Noah (06):** none of these exactly. Procedural means emergent: the fight comes

@@ -3,7 +3,8 @@
 > **Claude's synthesis.** A prompt for Noah to paste into about five threads, each producing a
 > playable visual sketch of one direction for Goofy Golems.
 > Sources: [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
-> [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md), and the research in
+> [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
+> [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md), and the research in
 > [visual-style-lessons.md](visual-style-lessons.md). Results land in [`clay/sketches/`](../sketches/).
 
 ## How to use it
@@ -39,9 +40,9 @@ Noah is in the concept art stage. He is running this same prompt in about five t
 </why>
 
 <the_game>
-Goofy Golems is a viral web game for Twitch streamers and their chat. Loop: style your golem, train it, fight other golems. Golems fight on their own with an AI written brain, so players mostly watch, and clips come from funny physics: golems tumbling and flying across the arena. Viewers often watch on a phone at stream resolution, so golems must read instantly. The camera is a tabletop view: a high diagonal angle looking down on the world like a board game, free to orbit and zoom, with a polished default. There is no landing page: the link drops you into the world, and portals you stand on replace pages. The style is blocky, but it must be our own.
+Goofy Golems is a viral web game for Twitch streamers and their chat. Loop: style your golem, train it, fight other golems. Golems fight on their own with an AI written brain, so players mostly watch. Clips come from funny physics: golems tumbling and flying across the arena. Viewers often watch on a phone at stream resolution, so golems must read instantly. The world will be shared with live players later; for now it is filled with AI golems that feel alive. The camera is a tabletop view: a high diagonal angle looking down on the world like a board game, free to orbit and zoom, with a polished default. There is no landing page: the link drops you into the world, and portals you stand on replace pages. The style is blocky, but it must be our own.
 
-For background, skim these in the repo: clay/shaped/visual-style-lessons.md (the research behind this prompt), clay/shaped/themes.md, clay/shaped/the-world-is-the-landing-page.md. This prompt wins where they differ.
+For background, skim these in the repo: clay/shaped/visual-style-lessons.md (the research behind this prompt), clay/shaped/themes.md, clay/shaped/the-world-is-the-landing-page.md, clay/shaped/fights-that-emerge.md (procedural golem motion). This prompt wins where they differ.
 </the_game>
 
 <fixed_brief>
@@ -49,13 +50,14 @@ Every sketch shows the same scene, so only the style differs:
 1. A small arena yard, about eight golem heights across, with a clear fighting floor, a few props at the edges, and the world falling away or fading beyond them.
 2. Two golems of the same build with different styling. They are made of chunky blocks (head, torso, arms, fists, legs) so parts could be swapped later, and each has a face with personality.
 3. The player golem walks with WASD. Its feet plant and step on their own, its body leans into the motion and its arms swing with lag (see <motion>).
-4. The fight, which starts on its own every 12 seconds and on Space: the two golems close in, one winds up, a big hit lands (a few frames of hit pause, flash, shockwave, debris, small camera shake), and the other launches across the arena tumbling, bounces, lands in a heap, and scrambles back up. The flow is always the same, but the details (where the hit lands, how the loser spins, how it lands) come out of the simulation, so no two fights look identical. This is the money shot. Make it funny and make it read.
+4. The fight, which starts on its own every 12 seconds and on Space: the two golems close in, one winds up, a big hit lands (a few frames of hit pause, flash, shockwave, debris, small camera shake), and the other launches across the arena tumbling, bounces and lands in a heap. Nobody dies in the open world: the loser is knocked, sits stunned at 1 HP for a few seconds (dizzy effect over its head), then regenerates to full and scrambles back up. The flow is always the same, but the details (where the hit lands, how the loser spins, how it lands) come out of the simulation, so no two fights look identical. This is the money shot. Make it funny and make it read.
 5. Thought bubbles that the golem's brain says as it changes state, for example "PUNCH TIME" and then "ow".
-6. A floating nameplate with a silly name over each golem.
-7. One portal at the edge of the yard. Walking onto it fills a ring for about a second and plays a teleport effect.
-8. Camera: the default view is your best tabletop shot. Drag to orbit, wheel to zoom, keys 1, 2 and 3 jump to the presets default, close and wide.
-9. G toggles a grayscale view for checking values. B toggles a bones view that draws each golem's joints and links over the model, like a debug overlay.
-10. Interface: only a small, quiet key hint that fades after a few seconds. The world is the interface.
+6. A floating nameplate with a silly name over each golem, with a stylized health bar under it, in the spirit of League of Legends and StarCraft II bars but drawn in your direction's own style. It drains with a satisfying chunk on the hit, shows the knocked state at 1 HP, and visibly refills during the regen. Keep bars small and clean so they stay below the golems in the value hierarchy.
+7. Three or four ambient AI golems around the yard edges, so the world feels alive and populated, as if other players were there. Each has a personality (curious, lazy, show off, nervous) shown through how it moves. They wander, notice each other, and react with small emoji or thought bubbles: cheering or wincing at the big hit, waving, getting bored. Keep them simple and cheap; they are atmosphere, but they should make you smile.
+8. One portal at the edge of the yard. Walking onto it fills a ring for about a second and plays a teleport effect.
+9. Camera: the default view is your best tabletop shot. Drag to orbit, wheel to zoom, keys 1, 2 and 3 jump to the presets default, close and wide.
+10. G toggles a grayscale view for checking values. B toggles a bones view that draws each golem's joints and links over the model, like a debug overlay.
+11. Interface: only a small, quiet key hint that fades after a few seconds. Nameplates, health bars and bubbles live in the world above the golems. The world is the interface.
 </fixed_brief>
 
 <motion>
@@ -154,3 +156,7 @@ these passes; each line names the impurity removed.
    the systems to skip (menus, stats, saving); thought bubbles now come from the brain; the fish's
    three layers are translated for golems (joints, blocks, surface); a priority rule for when time
    runs short.
+7. **v7, a living world (note 08):** added three or four ambient AI golems with personalities that
+   react to each other with emoji and thought bubbles, stylized health bars in the spirit of League
+   and StarCraft II, and the knock rule (no death: stunned at 1 HP, then regen to full). Nameplates,
+   bars and bubbles are named as world elements so the "world is the interface" rule still holds.
