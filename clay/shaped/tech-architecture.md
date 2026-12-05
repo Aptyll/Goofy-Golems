@@ -2,7 +2,8 @@
 
 > **Claude's synthesis.** This is an interpretation and refinement of Noah's notes, not Noah's words.
 > Main sources: [12 tech stack](../raw/2026-12-05-12-tech-stack.md) and
-> [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md).
+> [21 cheats, moderation, no mobile](../raw/2026-12-05-21-cheats-moderation-no-mobile.md) and
+> [24 local first, no server storage](../raw/2026-12-05-24-local-first-no-server-storage.md).
 > Builds on [a living world](a-living-world.md) (the sim is a server, even today; every golem is a
 > player slot), [fights that emerge](fights-that-emerge.md) (determinism, the actuator API, replays),
 > [damage and fight feel](damage-and-fight-feel.md) (the fight lab) and
@@ -33,6 +34,8 @@ shape exactly, because the same language runs on both sides.
 | Design against local cheats; ranked needs server side authority (21) | The client is never trusted for ranked | How brains reach the server (answered below) |
 | Strict filtering: no profanity in chat or names (21) | Moderation is a server rule, not a client nicety | Which filter, appeals |
 | Not designing for mobile now (21) | Desktop browser, keyboard and mouse | Nothing; this removes work |
+| Simulate and train on the player's computer; save in localStorage; store nothing on a server (24) | The browser is home for golems, brains and training | How ranked and a leaderboard work (section 12) |
+| No free AI quota; bring your own key for advanced AI; a good default foundation (24) | We never pay for AI calls and never proxy keys | How keys stay safe in the browser (section 12) |
 
 ## Assumptions
 
@@ -94,7 +97,8 @@ What runs where:
 | Player and AI brains | yes | yes | no |
 | Rendering, camera, nameplates, bubbles, sound | no | no | yes |
 | Input to intent | no | no | yes |
-| Accounts, rating, filtering, persistence | no | yes | no |
+| Golem record, brain, training results | yes (localStorage) | no (24) | no |
+| Filtering, ranked referee, ladder (see section 12) | no | yes | no |
 
 ## 2. Repo layout
 
@@ -237,7 +241,7 @@ design (02) makes this unusually clean, because a ranked fight has **no live inp
 | Edit the local sim to make my golem stronger | The ranked fight runs on the server. The client only draws what the server sends |
 | Report a fake win | Clients never report results. The server decides and writes the rating |
 | Swap my brain mid fight | Brains are uploaded and fingerprinted (hash) when the fight starts; the server runs that exact code |
-| Read the opponent's brain to counter it | Brains stay on the server; opponents see behavior, never source, unless the owner shares it (open brains, 03) |
+| Read the opponent's brain to counter it | Brains go only to the referee for the length of the fight and are not kept (24); opponents see behavior, never source, unless the owner shares it (open brains, 03) |
 | Freeze the opponent's machine with a heavy brain | Each brain runs under its own interrupt and memory budget on the server |
 | Speed hacks or teleport while walking in the world | The world server is authoritative; it accepts intents ("walk north"), never positions, and clamps them to what a golem can do (Gambetta's "don't trust the player") |
 | Bots that farm casual fights | Not a cheat in a game about bots, but casual fights give no rating (a living world, Part 4) |
@@ -249,8 +253,9 @@ design (02) makes this unusually clean, because a ranked fight has **no live inp
 2. The server builds a **fight record**: sim version, engine version, pad, seed, brain hashes.
 3. The server runs the fight at real time in its room and streams snapshots to the two players
    and the spectators.
-4. At the end, the server stores the record and the final state hash, updates the ladder, and the
-   record becomes a replay and a challenge link.
+4. At the end, the server updates the ladder and hands the **fight record** (small: versions,
+   seed, both brains) back to both players' browsers, where it becomes a replay and a challenge
+   link. The server forgets the brains (24); see section 12.
 5. Anyone, including a later audit job, can re-run the record in the verifier and must get the
    same hash.
 
@@ -382,11 +387,11 @@ Noah: no frameworks (12). Refinement: **no bundler either**, until a measured ne
   means no CORS, simple cookies for sign in, and one deploy for client and server that can never
   disagree on protocol version. Pages stays the free gallery for demos, which can still open the
   socket on Railway when a demo wants live data.
-- **Persistent data** (accounts, ratings, brains, fight records, purchases) needs a database.
-  Noah did not name one; Railway offers Postgres next to the service. Room state is in memory
-  and may be lost on a deploy; that is acceptable because nobody dies and golems can be restored
-  from the last saved position.
-- Secrets (Stripe keys, database URL) live in Railway variables, never in the repo, because
+- **Persistent data lives in the player's browser** (24): golems, brains, training results,
+  fight records. The server keeps only what section 12 says it must. Room state is in memory and
+  may be lost on a deploy; that is acceptable because nobody dies and every golem's record is in
+  its owner's browser anyway.
+- Secrets (Stripe keys, the ladder's signing key) live in Railway variables, never in the repo, because
   Pages publishes the repo root.
 
 ## 10. Phased path from single player to multiplayer
@@ -396,7 +401,7 @@ Noah: no frameworks (12). Refinement: **no bundler either**, until a measured ne
 | **0 and 1. The Saturday demo** (12 Dec) | `shared/sim` in a worker, one frame, IMPACT plus falls, knocks, AI fighters, a living yard, brain editing, train pad, browser save; see section 11 | Browser worker, Pages | The milestone's definition of done |
 | **1b. Proof of determinism** | Rapier deterministic (if not already in), `shared/math`, the CI hash check, QuickJS brain host, the fight lab | Browser worker, Pages | One fight gives the same hash in Node, Chromium, Firefox and Safari; a runaway brain is cut at the same point everywhere |
 | **2. The mirror** | The same `shared/` sim in a Node room; the page connects over `ws`; snapshots, interpolation, walking prediction | Railway | Two browsers see each other walk; the solo worker still works offline |
-| **3. Ranked** | Sign in, Postgres, brain upload and fingerprint, server run fights, ladder, verifier, strict filter, report and mute | Railway | Two players fight ranked; the record re-runs to the same hash; a profane name is refused |
+| **3. Ranked** | Sign in, brain upload for the fight only, server run fights, the smallest ladder store (section 12), strict filter, report and mute | Railway | Two players fight ranked; the record re-runs to the same hash; a profane name is refused |
 | **4. Scale** | Several rooms per process, then several processes; regions if needed | Railway | Measured first; not designed now |
 
 The determinism CI check (section 3) starts in phase 1b. The profanity filter starts as soon as
@@ -413,12 +418,69 @@ week; this doc owns code layout. Where they meet:
 | Decision 1: Noah picked the clay body, in our own vanilla JS (A), over a Rapier ragdoll (B) | Fits the shape, because physics is injected behind one adapter. The clay body lives in `shared/sim` and still follows the determinism rules (no native trig, seeded rng, fixed tick), so it can be replayed and run on the server later | Rapier deterministic replaces or joins it behind the same adapter |
 | Brains in a Web Worker with a tick timeout; brains load only from your own browser | **Agreed for week one.** The only code that runs is your own or ours, so the threat in section 4 does not exist yet, and a plain worker is the fastest thing to build | **QuickJS becomes mandatory the day a brain leaves its owner's browser:** challenge links, open brains, community AI golems, ranked |
 | Deterministic replays cut | Cut the replay *features*, keep the *rules*. They cost almost nothing while the code is small and a rewrite later | Replays, challenge links, verifier |
-| Golem record in the browser (18) | Store it as one plain data record (look, brain source, knobs, wins) with a version field, so phase 3 can upload it unchanged | Server owned record, fingerprinted at the ring |
+| Golem record in the browser (18, 24) | Store it as one plain data record (look, brain source, training results, wins) with a version field, so phase 3 can send it to a fight unchanged | Stays in the browser for good (24); sent to the referee only for a ranked fight |
 | Contract file written first | It belongs in `shared/` (frame constants, actuators, senses), since server and client will both import it | Versioned with the sim |
 
 So the week one cost of this architecture is small: put the sim in `shared/` and in a worker,
 inject physics, keep state as plain data, and never call `Math.random`, `Date` or native trig
 inside the sim.
+
+## 12. Local first: nothing stored on a server (24)
+
+Noah (24): the player's computer simulates and trains; training writes code into the golem's
+brain script; it saves in localStorage; we store nothing on a server. No free AI quota: players
+bring their own key for advanced AI behavior, on top of a good default.
+
+### What fits without any change
+
+Almost everything. The sim already runs in a browser worker (section 1), the golem record is
+already one plain data object (section 11), and the Saturday demo is static on Pages.
+
+- **Training runs locally,** in its own worker so play never stutters while the golem learns.
+  How training works (real time learning, note 23) is shaped in
+  [training in the world](training-in-the-world.md); this doc only needs it to run inside
+  `shared/sim` on the player's machine and to write its result into the brain record.
+- **localStorage** holds the golem record. It is small (a few MB per site in current browsers)
+  and synchronous, which is fine for a brain script and settings. If fight records and replays pile
+  up, IndexedDB is the larger store for those; same idea, still local.
+- **Export and import a golem file.** Clearing the browser deletes the golem. A one click
+  "download my golem" and "drop a golem file here" is the backup, and also how a golem moves to
+  another computer. No account needed.
+- **Bring your own key, called from the browser.** The key stays in the player's localStorage and
+  calls the AI provider straight from the page, never through our server, so we pay nothing and
+  hold no keys. Anthropic's API allows this from browsers with an explicit opt in header
+  ([Simon Willison](https://simonwillison.net/2024/Aug/23/anthropic-dangerous-direct-browser-access));
+  other providers vary and need checking. The risk is that anything running in the page can read
+  the key, which is one more reason brains and anything an AI writes run in the sandbox (section 4),
+  never in the page.
+- **The default without a key** is the shipped brain and abilities plus local training. It has to
+  be good enough alone (24); the key only adds AI written code.
+
+### What it changes: ranked and the leaderboard
+
+A leaderboard is shared data by definition, and server authority (21) needs a referee. Note 24
+says store nothing. These pull against each other, so here are the honest options:
+
+| Option | What the server keeps | Cheat resistance | Cost |
+|---|---|---|---|
+| **A. Stateless referee, signed results** | Nothing but a signing key. Players upload their golem for the fight; the server runs it, signs the result ("Lumpy beat Pebble, new rating 1,240") and forgets everything. Each browser keeps its own signed rating | **Weak.** A player can restore an older, higher signed rating from a backup, and nobody can see a leaderboard because nobody holds the list | Cheapest; no database |
+| **B. Referee plus the smallest ladder (recommended)** | One row per ranked player: id, name, rating, games played. A few dozen bytes. No brains, no golems, no replays | **Strong.** Fights are run by the server and the rating lives where players cannot edit it. A real leaderboard exists | A tiny table; Railway can host it next to the server |
+| **C. Trust the clients** | Nothing | **None.** Each browser reports its own wins | Free, but note 21 rules it out for ranked |
+| **D. Defer ranked** | Nothing for now | Not needed yet | Free; ranked waits until Noah picks A or B |
+
+**Recommendation: D now, B when ranked arrives.** The Saturday demo and the single player world
+need no server storage at all, so note 24 holds fully. When ranked comes, B keeps everything Noah
+cares about local (golems, brains, training, replays) and stores only the ladder itself, because a
+ladder nobody can see or trust is not a ladder. This is a tradeoff for Noah, not a technical
+detail, so it is open question 1.
+
+Two related points:
+
+- **Sign in** (ranked only) can be a third party login such as Twitch, so we keep an id and a
+  name, not passwords or emails.
+- **Purchases** (13) need someone to remember who owns what. Stripe already keeps customers and
+  payments, so the game can ask Stripe instead of storing it ourselves; worth confirming when the
+  store is built.
 
 ## Refinement pass: impurities removed
 
@@ -461,7 +523,8 @@ inside the sim.
 
 Adopt the shape now, before code exists: **one `shared/` sim with injected physics, Rapier's
 deterministic build, QuickJS brains on both sides, no build step, and server run ranked fights
-with a re-runnable record.** For the Saturday demo, take only the cheap parts (section 11): the
+with a re-runnable record.** Everything a player owns lives in their browser (24); ranked, when it comes,
+stores only the ladder (section 12). For the Saturday demo, take only the cheap parts (section 11): the
 `shared/` folder, the worker, injected physics, plain data and the determinism rules. Right after
 Saturday, prove the riskiest claims, in this order:
 
@@ -476,7 +539,8 @@ Then refine in passes: watch, name one impurity, remove it.
 
 ## Open questions
 
-1. **Database:** Railway Postgres, or something else? Needed from phase 3.
+1. **Ranked under "store nothing" (24):** the ladder needs a few bytes per player on a server
+   (option B in section 12), or ranked stays a trust-based or deferred feature. Which?
 2. **Sign in:** which provider (email link, Twitch login for streamers, Google)? Twitch login
    would fit the audience (01).
 3. **Replay lifetime:** do fight records live forever (every old sim version stays runnable) or
