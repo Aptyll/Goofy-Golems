@@ -151,7 +151,9 @@ Streamers are the growth engine (01), so the store should give them reasons to s
 - **Accounts own purchases.** No signup to play, signup to buy, same as ranked (02). A guest's golem
   and progress carry into the new account at signup so nothing is lost.
 - **Entitlements live on the server,** never in the browser. The client only renders what the
-  server says you own. This also keeps the door open for Steam or mobile later.
+  server says you own. With the planned stack ([12 tech stack](../raw/2026-12-05-12-tech-stack.md): Node,
+  Express, Railway, no frontend framework), the Express server creates each Checkout Session and a
+  Stripe webhook grants the item; the vanilla client just redirects to Checkout and back. This also keeps the door open for Steam or mobile later.
 - **No app store cut** for now. If we ship on a store later, its payment rules apply there; plan
   entitlements per account so a later port is a policy choice, not a rewrite.
 - **Shells must be light.** Every visible golem's shell downloads to every viewer. Favor
