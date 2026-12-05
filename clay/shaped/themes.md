@@ -153,6 +153,17 @@
   then relight as they regen. Sold cosmetics (13) follow the same rule.
 - Explored in depth in [training in the world](training-in-the-world.md).
 
+## First milestone (Saturday 2026-12-12)
+- Noah builds alone. First milestone: a single player demo where people train and style their
+  golem and fight AI golem fighters. (19)
+- Every golem shares one foundation, for balance. (19) This answers open question 9 for now:
+  one standard frame.
+- AI golems carry a subtle mark: a differently styled HP bar or nameplate. (19)
+- Players prompt their own AI for brains; bring your own API key is a later idea. Basics first. (20)
+- Synthesis: scoped plan in [first milestone: the Saturday demo](first-milestone-saturday.md);
+  everything cut is parked in [future expansions](future-expansions.md). Raw notes:
+  [19](../raw/2026-12-05-19-first-milestone-saturday.md), [20](../raw/2026-12-05-20-bring-your-own-ai.md).
+
 ## Look and camera
 - High diagonal 3D overhead camera, "tabletop board game" view. Players call it isometric,
   though it is really an angled perspective camera. (02)
