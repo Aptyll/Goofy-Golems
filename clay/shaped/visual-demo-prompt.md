@@ -4,7 +4,7 @@
 > playable visual sketch of one direction for Goofy Golems.
 > Sources: [05 concept art stage](../raw/2026-12-05-05-concept-art-stage.md),
 > [06 procedural means emergent](../raw/2026-12-05-06-procedural-means-emergent.md),
-> [07 shared world, knocks, health bars](../raw/2026-12-05-07-shared-world-knocks-health-bars.md), and the research in
+> [08 shared world, knocks, health bars](../raw/2026-12-05-08-shared-world-knocks-health-bars.md), and the research in
 > [visual-style-lessons.md](visual-style-lessons.md). Results land in [`clay/sketches/`](../sketches/).
 
 ## How to use it
@@ -156,7 +156,7 @@ these passes; each line names the impurity removed.
    the systems to skip (menus, stats, saving); thought bubbles now come from the brain; the fish's
    three layers are translated for golems (joints, blocks, surface); a priority rule for when time
    runs short.
-7. **v7, a living world (note 07):** added three or four ambient AI golems with personalities that
+7. **v7, a living world (note 08):** added three or four ambient AI golems with personalities that
    react to each other with emoji and thought bubbles, stylized health bars in the spirit of League
    and StarCraft II, and the knock rule (no death: stunned at 1 HP, then regen to full). Nameplates,
    bars and bubbles are named as world elements so the "world is the interface" rule still holds.
