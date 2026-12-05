@@ -76,7 +76,7 @@ five minutes?** If not, it is parked.
 | Multiplayer, backend, accounts, Railway | Single player demo | Static site on Pages |
 | Ranked ladder, Elo, leaderboard | Needs real players | A win counter on your nameplate |
 | Bring your own API key, in game AI generation | Needs a backend and key safety | Copy prompt, paste code (20) |
-| Full active ragdoll (if Decision 1 picks the clay body) | Highest risk in the plan | Stand up body plus computed limbs, limp ragdoll on knock |
+| Full active ragdoll (Decision 1 picked the clay body) | Highest risk in the plan | Stand up body plus computed limbs, limp ragdoll on knock |
 | Grab, throw, `grip`, `drive` | Hardest physics, not needed for a first fight | Punch, shove, block |
 | Five damage models and the fight lab | One good model is enough to ship | IMPACT plus falls, tunable in one file |
 | Deterministic replays, challenge links, clip export | Large design cost; nobody shares fights in a single player demo yet | Written so the sim can become deterministic later |
@@ -116,7 +116,7 @@ knock, the AI mark or the shared frame.
 
 | Risk | Why it is dangerous | How the plan contains it |
 |---|---|---|
-| **The procedural rig** | Active ragdolls are notoriously hard to tune; Landfall rewrote theirs three times. It sits on the critical path of every other piece. ([fights that emerge](fights-that-emerge.md#tensions-and-risks)) | Decision 1. Recommended week one body: a stand up body that moves and collides as one solid, limbs computed with reach and stepping (the fish and Rain World lesson), and a real limp ragdoll only for the knock. The actuator API stays the same, so a full active ragdoll can replace it later without touching any brain. Sunday ends with a go or no go test. |
+| **The procedural rig** | Active ragdolls are notoriously hard to tune; Landfall rewrote theirs three times. It sits on the critical path of every other piece. ([fights that emerge](fights-that-emerge.md#tensions-and-risks)) | Decision 1, decided: the clay body. Week one body: a stand up body that moves and collides as one solid, limbs computed with reach and stepping (the fish and Rain World lesson), and a real limp ragdoll only for the knock. The actuator API stays the same, so a full active ragdoll can replace it later without touching any brain. Sunday ends with a go or no go test. |
 | **The brain sandbox** | Player code can freeze the page with an endless loop or crash on bad input. | Brains run in a Web Worker with no page access. If a brain misses its tick deadline, the worker is restarted with the last good brain and the golem says so. Brains load only from your own browser this week (no brains from links), so nobody can run code on someone else's machine. |
 | **Training feasibility** | Real learning is slow and noisy; a 60 second pad session might not change anything visible. | Train only a few declared knobs inside set ranges, which is cheap and readable. Wide ranges early so ghosts look different even before they get better. The drill is short and fixed. If Thursday runs out, the pad shows one ghost and keeps a simple best so far. |
 
@@ -154,7 +154,7 @@ around each other, and the core sim lane's PRs merge first when they collide.
 
 ## The 3 decisions Noah should make soonest
 
-1. **The body for week one (tonight, before the rig work starts).** Option A, recommended: the
+1. **Decided (Noah, 2026-12-05): the clay body.** ~~The body for week one (tonight, before the rig work starts).~~ Option A, picked: the
    clay body (stand up body plus computed limbs, real limp ragdoll on knock), written in our own
    vanilla JS. Lower risk, still procedural, swappable later. Option B: a full active ragdoll
    with a physics engine (Rapier) from day one. Truest to "realistic physics simulation", but it
